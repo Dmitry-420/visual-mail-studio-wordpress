@@ -5,7 +5,7 @@ import { cp, mkdir, rm, copyFile, writeFile } from "node:fs/promises";
 const OUT = ".";
 
 // 1. чистим docs
-await rm(OUT, { recursive: true, force: true });
+//await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 
 // 2. JS-бандл демо
