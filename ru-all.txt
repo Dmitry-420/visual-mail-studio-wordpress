@@ -1,0 +1,309 @@
+﻿app.jsx:10: trigger: "Старт",
+app.jsx:11: email: "Письмо",
+app.jsx:12: delay: "Задержка",
+app.jsx:13: condition: "Условие",
+app.jsx:14: webhook: "Вебхук"
+app.jsx:17: cf7: "Отправлена форма",
+app.jsx:18: order: "Оформлен заказ",
+app.jsx:19: status: "Изменился статус заказа",
+app.jsx:20: register: "Регистрация на сайте",
+app.jsx:21: campaign: "Ручная рассылка",
+app.jsx:22: incoming: "Входящий вебхук"
+app.jsx:25: user_id: "ID пользователя",
+app.jsx:26: total: "Сумма заказа",
+app.jsx:27: status: "Статус заказа",
+app.jsx:28: form_id: "Форма",
+app.jsx:29: role: "Роль пользователя",
+app.jsx:31: name: "Имя",
+app.jsx:32: order_id: "Номер заказа"
+app.jsx:41: forms: "Любая форма",
+app.jsx:42: roles: "Любая роль",
+app.jsx:43: statuses: "Любой статус"
+app.jsx:46: forms: "Форма Contact Form 7",
+app.jsx:47: roles: "Роль пользователя",
+app.jsx:48: statuses: "Статус заказа"
+app.jsx:51: forms: "Выбранная форма недоступна",
+app.jsx:52: roles: "Выбранная роль недоступна",
+app.jsx:53: statuses: "Выбранный статус недоступен"
+app.jsx:63: subject: "Добро пожаловать!",
+app.jsx:64: body: "<p>Здравствуйте, {{name}}!</p>"
+app.jsx:108: if (!c) return "Загрузка справочника…";
+app.jsx:121: txt = type === "trigger" ? events[d.event] : type === "email" ? d.subject : type === "delay" ? d.mode === "until" ? d.at : formatDelay(d.minutes) : type === "condition" ? fields[d.field] || "Условие" : d.url;
+app.jsx:128: Только при оформлении. Чтобы реагировать на последующие изменения,
+app.jsx:129: выберите «Изменился статус заказа».
+app.jsx:131: {offline(c, d.event) ? "Интеграция отключена" : label(c, s, d.filter, d.filterLabel)}
+app.jsx:136: }}>{i ? "Нет" : "Да"}</em>}
+app.jsx:153: if (!c) return <p>List недоступен. Нажмите «Обновить списки».</p>;
+app.jsx:160: {(opts.length > 1 || q) && <input aria-label={"Поиск: " + caption[s]} placeholder="Найти по названию…" value={q} onChange={e => Q(e.target.value)} />}
+app.jsx:167: {allowAll ? any[s] : "Выберите из списка"}
+app.jsx:179: {gone[s]}. Выберите замену. Автоматической замены на «любая» не будет.
+app.jsx:182: {s === "forms" ? "Нет опубликованных форм. Создайте форму в Contact Form 7 и обновите список." : "Нет доступных вариантов."}
+app.jsx:183: </small> : q && !opts.some(o => o.label.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase())) && <small>Совпадений нет.</small>}
+app.jsx:216: let fmt = t => Number(t) ? new Date(Number(t) * 1000).toLocaleString() : "ещё не было";
+app.jsx:218: <h2>Журнал и диагностика</h2>
+app.jsx:220: События сайта и шаги этой воронки, новые сверху. Обновление каждые 6
+app.jsx:221: секунд.
+app.jsx:226: <b>Последний запуск cron (демо):</b> {fmt(x.cron)} ·{" "}
+app.jsx:227: <b>Следующая отметка демо:</b> {fmt(x.next)} ·{" "}
+app.jsx:228: <b>Ручной запуск:</b> {fmt(x.manual)}
+app.jsx:231: <b>Готовы к обработке:</b> {x.ready} · <b>Ближайшее задание:</b>{" "}
+app.jsx:232: {x.first ? fmt(x.first) : "нет"}
+app.jsx:235: {x.disabled ? "Автозапуск WP-Cron при посещениях отключён. Нужен cron хостинга. " : ""}
+app.jsx:236: {!x.next ? "Событие msf_tick не запланировано. " : Number(x.next) < x.server - 90 ? "Планировщик опаздывает. Проверьте cron на хостинге. " : ""}
+app.jsx:240: if (!confirm("Обработать созревшие задания этой воронки? Это может отправить настоящие письма.")) return;
+app.jsx:253: Обработать готовые сейчас
+app.jsx:256: Button не обходит задержку. Время показано в часовом поясе браузера;
+app.jsx:257: срок в записи задержки — в поясе сайта.
+app.jsx:260: Пока нет событий.
+app.jsx:264: <th>Время</th>
+app.jsx:265: <th>Заказ / запуск</th>
+app.jsx:266: <th>Что произошло</th>
+app.jsx:273: {Number(r.order_id) ? "Заказ #" + r.order_id : "—"} ·{" "}
+app.jsx:274: {Number(r.job_id) ? "запуск #" + r.job_id : Number(r.flow_id) ? "воронка" : "сайт"}
+app.jsx:336: if (!confirm("Создать и запустить рассылку на " + addresses.length + " адресов?")) return;
+app.jsx:361: Msg("Рассылка запущена. Первое письмо будет обработано планировщиком.");
+app.jsx:366: Msg("Error: " + e.message + (cid ? " Draft №" + cid + " сохранён; он не запущен." : ""));
+app.jsx:372: <h2>Получатели и запуск</h2>
+app.jsx:374: Вставьте адреса или загрузите текстовый файл: по одному адресу на
+app.jsx:375: строку, через запятую или точку с запятой. Дубли удаляются. Отправляйте
+app.jsx:376: только подписчикам с согласием.
+app.jsx:379: Файл TXT / CSV (только адреса){" "}
+app.jsx:387: Адреса
+app.jsx:391: Уникальных адресов: <b>{addresses.length}</b>.{" "}
+app.jsx:392: {invalid.length ? "Некорректных: " + invalid.length + " — " + invalid.slice(0, 5).join(", ") : ""}
+app.jsx:395: Интервал между письмами, минут{" "}
+app.jsx:399: Каждый вызов wp_mail занимает один интервал, включая повтор после
+app.jsx:400: ошибки. При ошибке рассылка автоматически ставится на паузу.
+app.jsx:403: Сначала сохраните и включите воронку.{" "}
+app.jsx:405: Save и включить
+app.jsx:409: Создать и запустить · {addresses.length}
+app.jsx:412: Загружено адресов: {upload} из {addresses.length}…
+app.jsx:415: <h2>Рассылки этой воронки</h2>
+app.jsx:416: {list.length === 0 && <p>Пока нет рассылок.</p>}
+app.jsx:422: <b>Рассылка №{c.id}</b> ·{" "}
+app.jsx:423: {(c.state === "running" && total > 0 && n("waiting") + n("working") === 0 ? "Завершена" : {
+app.jsx:424: running: "Работает",
+app.jsx:425: paused: "На паузе",
+app.jsx:428: · интервал {c.interval_sec / 60} мин
+app.jsx:430: Всего: {total} · завершено: {n("done")} · ожидают: {n("waiting")} ·
+app.jsx:431: в работе: {n("working")} · ошибки: {n("failed") + n("uncertain")} ·
+app.jsx:432: отписаны: {n("stopped")}
+app.jsx:434: Следующая отправка не раньше:{" "}
+app.jsx:435: {Number(c.next_at) ? new Date(Number(c.next_at) * 1000).toLocaleString() : "после запуска cron"}
+app.jsx:438: Пауза
+app.jsx:441: Продолжить
+app.jsx:455: В рабочей версии внешний сервис отправляет POST на адрес воронки с email, name и
+app.jsx:456: уникальным event_id. Передавайте ключ в заголовке X-MSF-Token.
+app.jsx:458: {!id ? <p>Сначала сохраните воронку.</p> : <>
+app.jsx:462: if (!confirm("Создать новый ключ? Старый ключ сразу перестанет работать.")) return;
+app.jsx:475: Создать / заменить ключ
+app.jsx:480: Пример ключа (нерабочий)
+app.jsx:484: После закрытия редактора ключ не показывается. При замене
+app.jsx:485: обновите его во внешнем сервисе.
+app.jsx:490: {'{"email":"client@example.com","name":"Иван","event_id":"form-123"}'}
+app.jsx:493: Одинаковые event_id и email не запускаются повторно. Для новой
+app.jsx:494: заявки используйте новый event_id.
+app.jsx:526: <b>Margins выбранной формы</b>
+app.jsx:527: {loading && <p>Загружаю поля…</p>}
+app.jsx:529: {!loading && !error && !fields.length && <p>Теги CF7 не найдены. Проверь, что в форме есть именованные поля.</p>}
+app.jsx:532: Значения доступны в письмах и исходящих вебхуках. Плагин использует
+app.jsx:533: поля этой формы только в контексте конкретной отправки; user meta не
+app.jsx:534: создаётся.
+app.jsx:540: {onChoose ? <button type="button" onClick={() => onChoose(f.token)} title="Использовать в условии">
+app.jsx:541: Выбрать
+app.jsx:661: M(live ? "Сохранено и включено." : "Сохранено на паузе.");
+app.jsx:679: {k === "event" && offline(c, v) ? " — плагин не активен" : ""}
+app.jsx:693: title: "Новая воронка",
+app.jsx:697: ＋ Создать воронку
+app.jsx:700: <b>{p.title}</b> · {p.active ? "Работает" : "На паузе"}{" "}
+app.jsx:702: Открыть
+app.jsx:708: if (!dirty || confirm("Выйти без сохранения?")) {
+app.jsx:716: <input aria-label="Название" value={title} onChange={e => {
+app.jsx:721: {active ? "Активна" : "На паузе"}
+app.jsx:725: Save на паузе
+app.jsx:728: Save и включить
+app.jsx:733: ↶ Отменить
+app.jsx:736: ↷ Повторить
+app.jsx:738: <button onClick={() => V("edit")}>Редактор</button>
+app.jsx:741: Журнал и диагностика
+app.jsx:747: Очередь / обновить
+app.jsx:750: Получатели и запуск
+app.jsx:808: {select("event", "Когда запустить сценарий?", Object.fromEntries(Object.entries(events).filter(([k]) => k === d.event || !offline(c, k))), v => patch({
+app.jsx:814: Лимит запусков на пользователя
+app.jsx:817: })} placeholder="Без ограничений" />
+app.jsx:820: Пусто или 0 — без ограничений. Считаются все
+app.jsx:821: поставленные в очередь запуски этой воронки,
+app.jsx:822: включая прежние и незавершённые.
+app.jsx:825: Только при оформлении. Чтобы реагировать на
+app.jsx:826: последующие изменения, выберите «Изменился
+app.jsx:827: статус заказа».
+app.jsx:830: Активируйте{" "}
+app.jsx:832: и обновите списки.
+app.jsx:839: M("Обновлено: " + {
+app.jsx:840: forms: "форм",
+app.jsx:841: roles: "ролей",
+app.jsx:842: statuses: "статусов"
+app.jsx:846: forms: "Обновить формы",
+app.jsx:847: roles: "Обновить роли",
+app.jsx:848: statuses: "Обновить статусы"
+app.jsx:853: Сценарий запустится только для адресов,
+app.jsx:854: которые вы выберете и подтвердите.
+app.jsx:857: Выбрать получателей →
+app.jsx:864: {select("mode", "Ждать", {
+app.jsx:865: minutes: "Интервал",
+app.jsx:866: until: "До даты"
+app.jsx:868: {d.mode === "until" ? input("at", "Дата и время · " + MSF.timezone, "datetime-local") : input("minutes", "Минут", "number")}
+app.jsx:871: {select("field", "Проверить", fields, v => patch({
+app.jsx:882: {select("op", "Сравнение", {
+app.jsx:883: eq: "Равно",
+app.jsx:884: gt: "Численно больше",
+app.jsx:885: lt: "Численно меньше",
+app.jsx:886: contains: "Содержит"
+app.jsx:894: })} /> : input("value", "Значение")}
+app.jsx:897: {n.type === "webhook" && input("url", "URL получения данных", "url")}
+app.jsx:907: Delete блок
+app.jsx:909: </> : <p>Выберите блок на холсте.</p>}
+app.jsx:913: <h2>Последние 100 запусков</h2>
+app.jsx:914: {!jobs.length ? "Очередь пуста" : jobs.map(j => <article key={j.id}>
+app.jsx:919: if (!confirm("Поставить в очередь сценария адресов: " + addresses.length + "?")) return;
+app.jsx:925: M("Добавлено в очередь: " + r.count + " из " + addresses.length + ". Результат — в журнале.");
+app.jsx:931: if (confirm("Delete воронку и её очередь?")) {
+app.jsx:940: Delete воронку
+composer.jsx:14: name: "Имя",
+composer.jsx:16: order_id: "Номер заказа",
+composer.jsx:17: total: "Сумма заказа",
+composer.jsx:18: status: "Статус",
+composer.jsx:19: role: "Роль",
+composer.jsx:20: form_id: "Форма",
+composer.jsx:21: unsubscribe_url: "Отписка"
+composer.jsx:27: return <select aria-label="Вставить переменную" value="" onChange={e => onPick("{{" + e.target.value + "}}")}>
+composer.jsx:28: <option value="">Вставить переменную…</option>
+composer.jsx:70: <b>Жирный</b>
+composer.jsx:73: <i>Курсив</i>
+composer.jsx:116: <legend>Колонка {i + 1}</legend>
+composer.jsx:117: <select aria-label="Тип колонки" value={c.type} onChange={e => up(block(e.target.value))}>
+composer.jsx:125: {!["image", "line", "space"].includes(b.type) && <Text label="Text блока" value={b.text} change={text => set({
+composer.jsx:130: {f("src", "Адрес картинки (HTTPS)")}
+composer.jsx:131: <button onClick={() => media("src")}>Выбрать из медиатеки</button>
+composer.jsx:132: {f("alt", "Описание картинки")}
+composer.jsx:133: {f("width", "Ширина, px", "number")}
+composer.jsx:136: {f("url", "Link (для кнопки обязательна)")}
+composer.jsx:138: Выравнивание
+composer.jsx:143: <option value="left">Слева</option>
+composer.jsx:144: <option value="center">По центру</option>
+composer.jsx:145: <option value="right">Справа</option>
+composer.jsx:150: {f("radius", "Скругление, px", "number")}
+composer.jsx:151: {f("icon", "Иконка кнопки (HTTPS)")}
+composer.jsx:152: <button onClick={() => media("icon")}>Выбрать иконку</button>
+composer.jsx:156: {b.type !== "line" && f("size", b.type === "space" ? "Высота, px" : "Размер текста, px", "number")}
+composer.jsx:158: {["panel", "button"].includes(b.type) && f("bg", "Color фона", "color")}
+composer.jsx:163: name: "Анна",
+composer.jsx:192: let [tab, Tab] = S("Элементы"),
+composer.jsx:237: if (!dirty.current || confirm("Close без применения изменений?")) close();
+composer.jsx:252: let root = document.querySelector('[role=dialog][aria-label=\"Конструктор письма\"]');
+composer.jsx:269: let pre = html.replace(/\{\{([\w-]+)\}\}/g, (_, k) => demo[k] || "Пример");
+composer.jsx:270: let validate = () => !subject.trim() ? "Укажите тему." : issue(m);
+composer.jsx:272: if (m.blocks.length && !confirm("Заменить текущие блоки в редакторе?")) return;
+composer.jsx:279: if (!email.trim()) return N("Укажите адрес получателя теста.");
+composer.jsx:288: N("Тест выполнен в браузере. Письмо не отправлено.");
+composer.jsx:295: return createPortal(<div className="msf msf-compose" role="dialog" aria-modal="true" aria-label="Конструктор письма">
+composer.jsx:297: <strong>Конструктор письма</strong>
+composer.jsx:299: ↶ Отменить
+composer.jsx:302: ↷ Повторить
+composer.jsx:307: let name = prompt("Название пользовательского шаблона", subject);
+composer.jsx:316: N("Сохранено в «Мои шаблоны».");
+composer.jsx:323: Save как шаблон
+composer.jsx:329: if (!d.design && d.body && !confirm("Применить новый макет вместо текущего HTML этого блока? Исходный HTML будет доступен для восстановления.")) return;
+composer.jsx:341: Применить к блоку
+composer.jsx:351: Компьютер
+composer.jsx:354: Телефон
+composer.jsx:356: <small>Клик — выбрать · двойной клик — изменить текст</small>
+composer.jsx:363: }} edit={(i, x) => blocks(m.blocks.map((v, j) => j === i ? x : v))} add={() => Tab("Элементы")} move={move} />
+composer.jsx:367: {["Элементы", "Settings", "Письмо"].map(v => <button key={v} className={tab === v ? "sel" : ""} onClick={() => Tab(v)}>
+composer.jsx:371: {tab === "Элементы" ? <>
+composer.jsx:372: <h3>Add на холст</h3>
+composer.jsx:376: trio: "Три колонки",
+composer.jsx:377: hero: "Обложка"
+composer.jsx:382: text: "Ваш заголовок",
+composer.jsx:405: if (!dirty.current || confirm("Заменить текущий черновик?")) swap(v);
+composer.jsx:407: </> : tab === "Письмо" ? <>
+composer.jsx:412: <Text label="Прехедер" value={m.preheader} change={v => update({
+composer.jsx:417: Ширина письма, px
+composer.jsx:424: {j ? "Color письма" : "Color страницы"}
+composer.jsx:431: Адрес для теста
+composer.jsx:435: Сымитировать отправку теста
+composer.jsx:438: <button onClick={() => tpl(0)}>Очистить холст</button>
+composer.jsx:439: </> : !b ? <p>Добавьте первый элемент.</p> : <>
+composer.jsx:441: {cell >= 0 && b.cells ? "Колонка " + (cell + 1) : names[b.type] || "Секция шаблона"}
+composer.jsx:455: Копия
+composer.jsx:458: if (confirm("Delete секцию?")) {
+composer.jsx:469: Элемент колонки
+composer.jsx:471: <option value={-1}>Settings строки</option>
+composer.jsx:478: <select aria-label="Тип элемента" value={b.cells[cell].type} onChange={e => put({
+composer.jsx:492: Левая колонка, %
+composer.jsx:499: Промежуток, px
+composer.jsx:511: На телефоне — в столбик
+composer.jsx:516: <h3>Секция</h3>
+composer.jsx:518: Color фона
+composer.jsx:525: Backgroundовая фотография · HTTPS
+composer.jsx:539: Background из медиатеки
+composer.jsx:543: {["Сверху", "Справа", "Снизу", "Слева"][j]}
+composer.jsx:556: const doc = inertDocument(compile(importMail(raw), "Preview письма"));
+composer.jsx:568: <legend>Тест HTML-письма</legend>
+composer.jsx:570: Адрес получателя
+composer.jsx:582: N("Тест выполнен в браузере. Письмо не отправлено.");
+composer.jsx:589: Сымитировать отправку теста
+composer.jsx:634: Открыть конструктор письма
+composer.jsx:648: {d.design.tpl != null ? "Редактируемый шаблон" : `Визуальный макет · ${d.design.blocks.length} блоков`}
+composer.jsx:651: <summary>Скомпилированный HTML</summary>
+composer.jsx:655: if (confirm("Восстановить письмо, которое было до конструктора?")) patch({
+composer.jsx:662: Восстановить прежнее письмо
+composer.jsx:666: Тема
+layout-ui.jsx:48: if (node.t === "img" || node.t === "a" || node.t === "td" || node.c.some(x => typeof x === "string" && x.trim())) lists.push([p, node.t + " · " + (node.a.alt || node.c.filter(x => typeof x === "string").join(" ").trim() || "ячейка").slice(0, 42)]);
+layout-ui.jsx:54: Элемент секции
+layout-ui.jsx:66: {prop("src", "Адрес картинки")}
+layout-ui.jsx:67: {prop("alt", "Описание картинки")}
+layout-ui.jsx:73: Из медиатеки
+layout-ui.jsx:76: {n.t === "a" && prop("href", "Адрес ссылки")}
+layout-ui.jsx:78: {prop("bgcolor", "Background элемента", "color")}
+layout-ui.jsx:80: if (!confirm("Delete выбранный элемент внутри секции?")) return;
+layout-ui.jsx:89: Delete элемент
+slots.json:7: "Новые игры в подборке QuantumPlay — четыре релиза, которые уже можно открыть и попробовать."
+slots.json:31: "Дайджест / Ноябрь"
+slots.json:37: "Новинки игр"
+slots.json:43: "Четыре игры, ради которых стоит заглянуть в наш новый дайджест"
+slots.json:49: "Свежие релизы в одном письме: что это за игры, зачем они вышли и на что смотреть в первую очередь. Разборы короткие, без лишнего шума."
+slots.json:67: "Смотреть подборку"
+slots.json:73: "Что попало в выпуск"
+slots.json:79: "Коротко о главном — что изменилось и с чего начать."
+slots.json:91: "Левитирующие цветные блоки и лучи света"
+slots.json:103: "Головоломка"
+slots.json:115: "Игра от нашей студии: задачи, где считается каждый шаг. В выпуске — о правилах и с чего начать."
+slots.json:133: "Читать разбор"
+slots.json:145: "Арена боя и траектории снарядов"
+slots.json:157: "Битва"
+slots.json:169: "Королевская битва вернулась — и снова решает одно выживание. Разбираем, что изменилось."
+slots.json:187: "Читать разбор"
+slots.json:199: "Комната со светящимися порталами"
+slots.json:223: "Комната, из которой нужно выбраться, — теперь в очках. Как устроен побег и что приготовили."
+slots.json:241: "Читать разбор"
+slots.json:253: "Дрон-разведчик и голографический интерфейс"
+slots.json:265: "Тактика"
+slots.json:277: "Техника, сигналы и чужие сети: разведка как отдельная профессия. Обзор новой игры."
+slots.json:295: "Читать разбор"
+slots.json:349: "Вы получили этот дайджест, потому что подписаны на игровые новости QuantumPlay."
+slots.json:355: "Мы в соцсетях"
+slots.json:379: "ВКонтакте"
+slots.json:451: "Скачать в магазинах"
+slots.json:517: "Не хотите больше получать дайджесты? "
+slots.json:535: "Отписаться"
+surface.jsx:50: if (ed && active) return <textarea className="liveText" aria-label="Text на холсте" autoFocus style={{
+surface.jsx:122: {sel && b.cells.length === 2 && !(mobile && b.stack !== false) && <Handle kind="split" axis="x" name="Ширина колонок" value={split[0]} scale={100 / (grid.current?.offsetWidth || 500)} min={10} max={90} style={{
+surface.jsx:136: {sel && ["top", "right", "bottom", "left"].map((k, j) => <Handle key={k} kind={k} axis={j % 2 ? "x" : "y"} name={"Padding " + ["сверху", "справа", "снизу", "слева"][j]} value={p[j]} sign={j === 1 || j === 2 ? -1 : 1} max={j % 2 ? 250 : 900} change={v => assign({
+surface.jsx:143: ＋ Add блок
+templates.jsx:7: titles = ["QuantumPlay — новинки игр"];
+templates.jsx:19: SITE: MSF.site || "сайта"
+templates.jsx:52: Templateы писем
+templates.jsx:70: <option value="">Выбрать шаблон…</option>
+templates.jsx:71: <optgroup label="Встроенные">
+templates.jsx:76: <optgroup label="Мои шаблоны">

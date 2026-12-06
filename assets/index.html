@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Mail Studio — Email Marketing Inside WordPress</title>
+<meta name="description" content="A lightweight tool for creating visually stunning email campaigns: an intuitive builder, live preview, and quick export.">
+<style>
+  body{margin:0;background:#1d2327;color:#f0f0f1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen-Sans,Ubuntu,Cantarell,'Helvetica Neue',sans-serif;line-height:1.6;}
+  a{transition:opacity .15s ease;}
+  a:hover{opacity:.85;}
+  .lang-switch{display:inline-flex;gap:4px;padding:3px;border:1px solid #3c434a;border-radius:6px;background:#2c3338;}
+  .lang-switch button{padding:6px 12px;border:0;border-radius:4px;background:transparent;color:#a7aaad;font:700 13px/1 inherit;cursor:pointer;}
+  .lang-switch button[aria-pressed="true"]{background:#2271b1;color:#fff;}
+</style>
+</head>
+<body>
+
+<header style="max-width:1400px;margin:0 auto;padding:24px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #3c434a;">
+  <nav style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:700;">
+    <a href="#possibilities" style="color:#a7aaad;text-decoration:none;" data-i18n="nav.features">Features</a>
+    <a href="#scenarios" style="color:#a7aaad;text-decoration:none;" data-i18n="nav.scenarios">Scenarios</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a href="#studio" style="padding:10px 17px;border:1px solid #3c434a;border-radius:4px;background:#2c3338;color:#f0f0f1;text-decoration:none;font-size:14px;font-weight:700;" data-i18n="nav.open">Open Studio ↗</a>
+  </div>
+</header>
+
+<section class="vms-hero">
+  <div class="vms-hero__grid"></div>
+  <div class="vms-hero__inner">
+    <div class="vms-hero__text">
+      <div class="vms-hero__stack">
+        <h1 class="vms-hero__title">Visual Mail <span>Studio</span></h1>
+        <div class="vms-hero__badge">
+          <span class="vms-hero__dot"></span>
+          <span data-i18n="hero.badge">EMAIL MARKETING INSIDE WORDPRESS</span>
+        </div>
+        <p class="vms-hero__subtitle" data-i18n="hero.subtitle">Turn website events into more sales.</p>
+      </div>
+      <div class="vms-hero__cta">
+        <a href="#studio" style="display:inline-block;padding:16px 32px;border-radius:4px;background:#2271b1;color:#ffffff;text-decoration:none;font-size:16px;font-weight:800;box-shadow:0 2px 0 #1a5a8f;" data-i18n="hero.cta">
+          Build your funnel →
+        </a>
+      </div>
+    </div>
+    <div class="vms-hero__art" aria-hidden="true">
+      <img src="templates/logo.svg" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<style>
+  .vms-hero{position:relative;width:100%;background:#f1f1f2;overflow:hidden;isolation:isolate;}
+  .vms-hero__grid{position:absolute;inset:0;background-image:radial-gradient(#b7b8bd 1.7px,transparent 1.7px);background-size:24px 24px;opacity:.6;z-index:0;pointer-events:none;}
+  .vms-hero__inner{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:64px clamp(18px,4vw,56px);display:grid;grid-template-columns:fit-content(60%) minmax(0,440px);align-items:center;justify-content:space-between;gap:48px;box-sizing:border-box;}
+  .vms-hero__stack{display:inline-block;width:fit-content;max-width:100%;}
+  .vms-hero__title{margin:0;font-family:"Segoe UI",SegoeUI,system-ui,sans-serif;font-size:clamp(2rem,4.6vw,4.8rem);line-height:1.05;letter-spacing:-0.02em;color:#27212f;font-weight:400;white-space:nowrap;}
+  .vms-hero__badge{display:inline-flex;align-items:center;gap:10px;margin:22px 0 28px;padding:12px 26px;background:#e7dffc;color:#6139b5;border-radius:999px;font-family:"Segoe UI",SegoeUI,system-ui,sans-serif;font-size:clamp(0.7rem,1.1vw,0.95rem);letter-spacing:0.09em;font-weight:600;text-transform:uppercase;}
+  .vms-hero__dot{width:10px;height:10px;border-radius:50%;background:#7041d8;flex:0 0 auto;}
+  .vms-hero__subtitle{margin:0;font-family:"Segoe UI",SegoeUI,system-ui,sans-serif;font-size:clamp(1.4rem,3vw,3.4rem);line-height:1.15;letter-spacing:-0.03em;color:#292333;font-weight:400;max-width:28ch;}
+  .vms-hero__cta{display:flex;justify-content:flex-start;margin-top:36px;}
+  .vms-hero__art{display:flex;justify-content:center;align-items:center;min-width:0;}
+  .vms-hero__art img{width:100%;max-width:440px;height:auto;display:block;}
+  @media (max-width:900px){
+    .vms-hero__inner{grid-template-columns:1fr;padding:40px 24px 48px;gap:32px;}
+    .vms-hero__art{order:-1;}
+    .vms-hero__art img{max-width:320px;}
+    .vms-hero__text{display:flex;flex-direction:column;align-items:center;width:100%;}
+    .vms-hero__stack{display:flex;flex-direction:column;align-items:center;width:fit-content;max-width:100%;}
+    .vms-hero__title{white-space:nowrap;text-align:center;font-size:clamp(2.2rem,9vw,3.6rem);}
+    .vms-hero__badge{margin:18px 0 26px;align-self:center;font-size:clamp(0.7rem,3vw,0.9rem);padding:10px 22px;}
+    .vms-hero__subtitle{width:100%;font-size:clamp(1.3rem,6vw,2.2rem);max-width:none;text-align:center;}
+    .vms-hero__cta{justify-content:center;}
+  }
+</style>
+
+<section style="max-width:1288px;margin:0 auto;padding:52px 22px 68px;">
+  <div style="display:flex;gap:0;flex-wrap:wrap;border-top:1px solid #3c434a;border-bottom:1px solid #3c434a;">
+    <div style="flex:1 1 230px;padding:25px 18px;">
+      <strong style="display:block;margin-bottom:5px;color:#f0f0f1;font-size:16px;" data-i18n="adv1.title">Less manual work</strong>
+      <span style="color:#a7aaad;font-size:14px;" data-i18n="adv1.text">One sequence instead of dozens of repetitive actions.</span>
+    </div>
+    <div style="flex:1 1 230px;padding:25px 18px;border-left:1px solid #3c434a;">
+      <strong style="display:block;margin-bottom:5px;color:#f0f0f1;font-size:16px;" data-i18n="adv2.title">More precise touches</strong>
+      <span style="color:#a7aaad;font-size:14px;" data-i18n="adv2.text">Messages based on events and conditions, not guesswork.</span>
+    </div>
+    <div style="flex:1 1 230px;padding:25px 18px;border-left:1px solid #3c434a;">
+      <strong style="display:block;margin-bottom:5px;color:#f0f0f1;font-size:16px;" data-i18n="adv3.title">Everything inside WordPress</strong>
+      <span style="color:#a7aaad;font-size:14px;" data-i18n="adv3.text">Scenarios, emails and data — on your own site.</span>
+    </div>
+  </div>
+</section>
+
+<section id="studio" style="max-width:1480px;margin:0 auto;padding:0 16px 88px;scroll-margin-top:25px;">
+  <div style="max-width:850px;margin:0 auto 30px;padding:0 10px;text-align:center;">
+    <p style="margin:0 0 12px;color:#72aee6;font-size:12px;font-weight:800;letter-spacing:1.8px;" data-i18n="studio.kicker">YOUR MARKETING LOGIC. ON ONE SCREEN.</p>
+    <h2 style="margin:0;color:#f0f0f1;font-size:clamp(30px,4.5vw,49px);line-height:1.12;font-weight:800;letter-spacing:-1.6px;" data-i18n="studio.title">
+      Don't configure blindly. Build it before your eyes.
+    </h2>
+    <p style="max-width:680px;margin:17px auto 0;color:#a7aaad;font-size:17px;" data-i18n="studio.text">
+      Add an event, connect the steps, choose a delay and create an email.
+      The entire customer journey is visible at once — from first contact to the next offer.
+    </p>
+  </div>
+
+  <div style="padding:8px;background:#ffffff;border:1px solid #3c434a;border-radius:8px;box-shadow:0 24px 75px rgba(0,0,0,0.4);">
+    <div style="display:flex;align-items:center;gap:6px;padding:9px 12px 15px;">
+      <span style="width:8px;height:8px;border-radius:50%;background:#e9b1ae;"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:#ecd49b;"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:#a8d4bf;"></span>
+      <span style="margin-left:9px;color:#50575e;font-size:11px;">Visual Mail Studio / Workspace</span>
+    </div>
+
+    <div style="overflow:hidden;min-width:0;border-radius:6px;" translate="no">
+      <iframe
+        class="vms-frame"
+        src="demo.html?v=1.0.2"
+        title="Visual Mail Studio — interactive demo"
+        width="100%"
+        height="900"
+        style="display:block;width:100%;max-width:100%;border:0;background:#f4f8f7;"
+        sandbox="allow-scripts allow-modals"
+        referrerpolicy="no-referrer"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+
+  <p style="margin:12px 0 0;color:#8c8f94;font-size:11px;text-align:center;" data-i18n="studio.note">
+    * Demo screen. No data is sent anywhere.
+  </p>
+</section>
+
+<section id="possibilities" style="max-width:1288px;margin:0 auto;padding:0 22px 88px;scroll-margin-top:30px;">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px;">
+    <div style="max-width:650px;">
+      <p style="margin:0 0 12px;color:#72aee6;font-size:12px;font-weight:800;letter-spacing:1.8px;" data-i18n="feat.kicker">ONE PLUGIN. A WHOLE SYSTEM.</p>
+      <h2 style="margin:0;color:#f0f0f1;font-size:clamp(30px,4vw,45px);font-weight:800;line-height:1.14;letter-spacing:-1.4px;" data-i18n="feat.title">
+        From "I should write something" to a working sequence.
+      </h2>
+    </div>
+    <p style="max-width:340px;margin:0;color:#a7aaad;font-size:15px;" data-i18n="feat.text">
+      Don't switch between the editor, event settings and a separate scenario map.
+      Here they work together.
+    </p>
+  </div>
+
+  <div style="display:flex;gap:18px;flex-wrap:wrap;">
+
+    <article style="flex:1.15 1 450px;min-width:0;padding:clamp(24px,3vw,36px);background:#2c3338;border:1px solid #3c434a;border-radius:8px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:22px;border-radius:6px;background:#1d2327;color:#72aee6;font-size:24px;">⌘</span>
+      <h3 style="margin:0 0 12px;color:#f0f0f1;font-size:25px;line-height:1.2;letter-spacing:-0.6px;" data-i18n="card1.title">Scenarios that make sense</h3>
+      <p style="margin:0;color:#a7aaad;font-size:16px;" data-i18n="card1.text">
+        Connect the start, delays, emails and conditions.
+        Split sequences into branches: for different order totals, statuses,
+        user roles or form field values.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:23px;">
+        <span style="padding:6px 10px;border-radius:4px;background:#1d2327;border:1px solid #3c434a;color:#a7aaad;font-size:12px;" data-i18n="card1.tag1">Drag &amp; drop</span>
+        <span style="padding:6px 10px;border-radius:4px;background:#1d2327;border:1px solid #3c434a;color:#a7aaad;font-size:12px;" data-i18n="card1.tag2">Branches</span>
+        <span style="padding:6px 10px;border-radius:4px;background:#1d2327;border:1px solid #3c434a;color:#a7aaad;font-size:12px;" data-i18n="card1.tag3">Cancel &amp; retry</span>
+      </div>
+    </article>
+
+    <article style="flex:1 1 350px;min-width:0;padding:clamp(24px,3vw,36px);background:#2c3338;border:1px solid #3c434a;border-radius:8px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:22px;border-radius:6px;background:#1d2327;color:#dba617;font-size:24px;">✉</span>
+      <h3 style="margin:0 0 12px;color:#f0f0f1;font-size:25px;line-height:1.2;letter-spacing:-0.6px;" data-i18n="card2.title">Emails with your character</h3>
+      <p style="margin:0;color:#a7aaad;font-size:16px;" data-i18n="card2.text">
+        Text, images, buttons, columns and styling options.
+        Start with QuantumPlay or create your own layout.
+        Save a successful email as a template and reuse it.
+      </p>
+      <p style="margin:23px 0 0;color:#8c8f94;font-size:13px;" data-i18n="card2.note">
+        Desktop and mobile preview — right in the editor.
+      </p>
+    </article>
+
+    <article style="flex:1 1 300px;min-width:0;padding:28px;background:#2c3338;border:1px solid #3c434a;border-radius:8px;">
+      <span style="display:inline-block;margin-bottom:18px;color:#00a32a;font-size:26px;">↗</span>
+      <h3 style="margin:0 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="card3.title">Launch at the right moment</h3>
+      <p style="margin:0;color:#a7aaad;font-size:15px;" data-i18n="card3.text">
+        Registration, a new order, its status change, a submitted form
+        or an incoming webhook. Start from customer actions,
+        not just the newsletter calendar.
+      </p>
+    </article>
+
+    <article style="flex:1 1 300px;min-width:0;padding:28px;background:#2c3338;border:1px solid #3c434a;border-radius:8px;">
+      <span style="display:inline-block;margin-bottom:18px;color:#dba617;font-size:26px;">◷</span>
+      <h3 style="margin:0 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="card4.title">Control the rhythm of communication</h3>
+      <p style="margin:0;color:#a7aaad;font-size:15px;" data-i18n="card4.text">
+        Wait a few hours, come back in a month or set a specific date.
+        Add pauses between messages and limit the number of runs per user.
+      </p>
+    </article>
+
+    <article style="flex:1 1 300px;min-width:0;padding:28px;background:#2c3338;border:1px solid #3c434a;border-radius:8px;">
+      <span style="display:inline-block;margin-bottom:18px;color:#72aee6;font-size:26px;">≡</span>
+      <h3 style="margin:0 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="card5.title">See what's happening</h3>
+      <p style="margin:0;color:#a7aaad;font-size:15px;" data-i18n="card5.text">
+        Track the queue and scenario steps in the log.
+        Pause the funnel, change settings and bring it back to work when everything is ready.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section id="scenarios" style="padding:68px 22px;background:#101517;scroll-margin-top:0;border-top:1px solid #3c434a;border-bottom:1px solid #3c434a;">
+  <div style="max-width:1244px;margin:0 auto;">
+    <div style="max-width:740px;margin-bottom:35px;">
+      <p style="margin:0 0 12px;color:#72aee6;font-size:12px;font-weight:800;letter-spacing:1.8px;" data-i18n="scen.kicker">NOT JUST SENDING EMAILS</p>
+      <h2 style="margin:0;color:#f0f0f1;font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.13;letter-spacing:-1.4px;" data-i18n="scen.title">
+        Build relationships, not one-off newsletters.
+      </h2>
+      <p style="margin:19px 0 0;color:#a7aaad;font-size:17px;" data-i18n="scen.text">
+        Every stage has its own message. Build sequences that help customers get to know you, make a choice and come back.
+      </p>
+    </div>
+
+    <div style="display:flex;gap:17px;flex-wrap:wrap;">
+
+      <article style="flex:1 1 250px;min-width:0;padding:27px;border:1px solid #3c434a;border-radius:8px;background:#1d2327;">
+        <span style="color:#72aee6;font-size:12px;font-weight:800;" data-i18n="scen1.kicker">01 / INTRODUCTION</span>
+        <h3 style="margin:16px 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="scen1.title">Start the conversation right away</h3>
+        <p style="margin:0;color:#a7aaad;font-size:14px;" data-i18n="scen1.text">
+          After registration, introduce the company, explain where to start, and send useful materials.
+        </p>
+        <p style="margin:22px 0 0;padding-top:15px;border-top:1px solid #3c434a;color:#72aee6;font-size:12px;" data-i18n="scen1.flow">
+          Registration → welcome → next step
+        </p>
+      </article>
+
+      <article style="flex:1 1 250px;min-width:0;padding:27px;border:1px solid #3c434a;border-radius:8px;background:#1d2327;">
+        <span style="color:#00a32a;font-size:12px;font-weight:800;" data-i18n="scen2.kicker">02 / AFTER PURCHASE</span>
+        <h3 style="margin:16px 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="scen2.title">Don't lose touch</h3>
+        <p style="margin:0;color:#a7aaad;font-size:14px;" data-i18n="scen2.text">
+          Thank them for the order, give recommendations and ask them to share their experience after the purchase.
+        </p>
+        <p style="margin:22px 0 0;padding-top:15px;border-top:1px solid #3c434a;color:#00a32a;font-size:12px;" data-i18n="scen2.flow">
+          Order completed → pause → review request
+        </p>
+      </article>
+
+      <article style="flex:1 1 250px;min-width:0;padding:27px;border:1px solid #3c434a;border-radius:8px;background:#1d2327;">
+        <span style="color:#dba617;font-size:12px;font-weight:800;" data-i18n="scen3.kicker">03 / REPEAT SALES</span>
+        <h3 style="margin:16px 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="scen3.title">Give a reason to come back</h3>
+        <p style="margin:0;color:#a7aaad;font-size:14px;" data-i18n="scen3.text">
+          After a set period, remind them of you: offer a collection, a new product or a pre-created promo code.
+        </p>
+        <p style="margin:22px 0 0;padding-top:15px;border-top:1px solid #3c434a;color:#dba617;font-size:12px;" data-i18n="scen3.flow">
+          Purchase → delay → new offer
+        </p>
+      </article>
+
+      <article style="flex:1 1 250px;min-width:0;padding:27px;border:1px solid #3c434a;border-radius:8px;background:#1d2327;">
+        <span style="color:#72aee6;font-size:12px;font-weight:800;" data-i18n="scen4.kicker">04 / WORKING WITH LEADS</span>
+        <h3 style="margin:16px 0 11px;color:#f0f0f1;font-size:21px;line-height:1.25;" data-i18n="scen4.title">Keep the conversation going</h3>
+        <p style="margin:0;color:#a7aaad;font-size:14px;" data-i18n="scen4.text">
+          Use Contact Form 7 data to send materials on request and build a follow-up email sequence.
+        </p>
+        <p style="margin:22px 0 0;padding-top:15px;border-top:1px solid #3c434a;color:#72aee6;font-size:12px;" data-i18n="scen4.flow">
+          Form → condition → matching email
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1288px;margin:0 auto;padding:84px 22px;">
+  <div style="display:flex;align-items:center;gap:48px;flex-wrap:wrap;">
+
+    <div style="flex:1 1 420px;min-width:0;">
+      <p style="margin:0 0 12px;color:#72aee6;font-size:12px;font-weight:800;letter-spacing:1.8px;" data-i18n="integ.kicker">CLOSER TO YOUR BUSINESS</p>
+      <h2 style="margin:0;color:#f0f0f1;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.14;letter-spacing:-1.4px;" data-i18n="integ.title">
+        Not another dashboard. Part of your website.
+      </h2>
+      <p style="margin:21px 0 0;color:#a7aaad;font-size:17px;" data-i18n="integ.text">
+        The studio works where your users, orders and forms already are.
+        Build marketing logic in WordPress and use the mail transport you've chosen for your site.
+      </p>
+      <a href="#studio" style="display:inline-block;margin-top:23px;color:#72aee6;font-size:15px;font-weight:800;text-decoration:none;" data-i18n="integ.link">
+        See how it works →
+      </a>
+    </div>
+
+    <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1 1 185px;padding:22px;background:#2c3338;border:1px solid #3c434a;border-radius:6px;">
+          <strong style="color:#f0f0f1;font-size:17px;">WordPress</strong>
+          <p style="margin:8px 0 0;color:#a7aaad;font-size:13px;" data-i18n="integ.wp">Registrations, users and roles.</p>
+        </div>
+        <div style="flex:1 1 185px;padding:22px;background:#2c3338;border:1px solid #3c434a;border-radius:6px;">
+          <strong style="color:#f0f0f1;font-size:17px;">WooCommerce</strong>
+          <p style="margin:8px 0 0;color:#a7aaad;font-size:13px;" data-i18n="integ.woo">Orders, statuses and purchase data.</p>
+        </div>
+        <div style="flex:1 1 185px;padding:22px;background:#2c3338;border:1px solid #3c434a;border-radius:6px;">
+          <strong style="color:#f0f0f1;font-size:17px;">Contact Form 7</strong>
+          <p style="margin:8px 0 0;color:#a7aaad;font-size:13px;" data-i18n="integ.cf7">Form events and field values.</p>
+        </div>
+        <div style="flex:1 1 185px;padding:22px;background:#2c3338;border:1px solid #3c434a;border-radius:6px;">
+          <strong style="color:#f0f0f1;font-size:17px;">Webhooks</strong>
+          <p style="margin:8px 0 0;color:#a7aaad;font-size:13px;" data-i18n="integ.webhooks">Incoming events and outgoing requests.</p>
+        </div>
+      </div>
+
+      <p style="margin:2px 0 0;color:#8c8f94;font-size:12px;" data-i18n="integ.note">
+        Sending via wp_mail() and your site's configured transport, such as SMTP.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section style="max-width:1288px;margin:0 auto;padding:0 22px 76px;">
+  <div style="position:relative;overflow:hidden;padding:clamp(30px,5vw,60px);background:#2c3338;border:1px solid #3c434a;border-radius:8px;text-align:center;">
+    <p style="margin:0 0 14px;color:#72aee6;font-size:12px;font-weight:800;letter-spacing:1.8px;" data-i18n="cta.kicker">MARKETING YOU DON'T HAVE TO KEEP IN YOUR HEAD</p>
+    <h2 style="max-width:780px;margin:0 auto;color:#f0f0f1;font-size:clamp(31px,4.8vw,53px);line-height:1.1;font-weight:800;letter-spacing:-1.6px;" data-i18n="cta.title">
+      Think through the journey once. Let it run.
+    </h2>
+    <p style="max-width:650px;margin:21px auto 27px;color:#a7aaad;font-size:17px;" data-i18n="cta.text">
+      Start simple: an event, a delay, and a useful email.
+      Grow the scenario along with your business.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <a href="https://github.com/Dmitry-420/wp-visual-mail-studio" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:15px 24px;background:#2271b1;color:#ffffff;border-radius:4px;text-decoration:none;font-size:16px;font-weight:800;box-shadow:0 2px 0 #1a5a8f;" data-i18n="cta.download">
+        Download VM Studio →
+      </a>
+      <a href="https://t.me/DmitriyRyndin" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:14px 23px;border:1px solid #3c434a;color:#f0f0f1;border-radius:4px;text-decoration:none;font-size:16px;font-weight:700;background:#1d2327;" data-i18n="cta.contact">
+        Contact the author ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #3c434a;">
+  <div style="max-width:1288px;margin:0 auto;padding:28px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+    <div>
+      <strong style="color:#f0f0f1;font-size:16px;letter-spacing:-0.4px;">Visual Mail Studio</strong>
+      <p style="margin:5px 0 0;color:#8c8f94;font-size:12px;" data-i18n="footer.tagline">Email marketing on your WordPress.</p>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:12px;">
+      <span style="color:#8c8f94;">Dmitry Ryndin · GPL-2.0-or-later</span>
+      <a href="https://t.me/DmitriyRyndin" target="_blank" rel="noopener noreferrer" style="color:#72aee6;text-decoration:none;font-weight:700;">Telegram ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const DICT = {
+    ru: {
+      "nav.features": "Возможности",
+      "nav.scenarios": "Сценарии",
+      "nav.open": "Открыть студию ↗",
+      "hero.badge": "EMAIL-МАРКЕТИНГ ВНУТРИ WORDPRESS",
+      "hero.subtitle": "Превращайте события сайта в новые продажи.",
+      "hero.cta": "Построить воронку →",
+      "adv1.title": "Меньше ручной работы",
+      "adv1.text": "Одна последовательность вместо десятков повторяющихся действий.",
+      "adv2.title": "Точнее попадание",
+      "adv2.text": "Сообщения на основе событий и условий, а не догадок.",
+      "adv3.title": "Всё внутри WordPress",
+      "adv3.text": "Сценарии, письма и данные — на вашем сайте.",
+      "studio.kicker": "ВАША МАРКЕТИНГОВАЯ ЛОГИКА. НА ОДНОМ ЭКРАНЕ.",
+      "studio.title": "Не настраивайте вслепую. Постройте это на своих глазах.",
+      "studio.text": "Добавьте событие, соедините шаги, выберите задержку и создайте письмо. Весь путь клиента виден сразу — от первого контакта до следующего предложения.",
+      "studio.note": "* Демо-экран. Данные никуда не отправляются.",
+      "feat.kicker": "ОДИН ПЛАГИН. ЦЕЛАЯ СИСТЕМА.",
+      "feat.title": "От «надо бы что-то написать» до работающей последовательности.",
+      "feat.text": "Не переключайтесь между редактором, настройками событий и отдельной картой сценария. Здесь они работают вместе.",
+      "card1.title": "Сценарии, которые понятны",
+      "card1.text": "Соединяйте старт, задержки, письма и условия. Разделяйте последовательности на ветки: для разных сумм заказа, статусов, ролей пользователей или значений полей формы.",
+      "card1.tag1": "Drag & drop",
+      "card1.tag2": "Ветки",
+      "card1.tag3": "Отмена и повтор",
+      "card2.title": "Письма с вашим характером",
+      "card2.text": "Текст, изображения, кнопки, колонки и параметры оформления. Начните с QuantumPlay или создайте свой макет. Сохраните удачное письмо как шаблон и используйте повторно.",
+      "card2.note": "Предпросмотр на десктопе и мобильном — прямо в редакторе.",
+      "card3.title": "Запускайте в нужный момент",
+      "card3.text": "Регистрация, новый заказ, изменение его статуса, отправленная форма или входящий вебхук. Отталкивайтесь от действий клиента, а не только от календаря рассылок.",
+      "card4.title": "Управляйте ритмом общения",
+      "card4.text": "Подождите несколько часов, вернитесь через месяц или задайте конкретную дату. Добавляйте паузы между сообщениями и ограничивайте число запусков на пользователя.",
+      "card5.title": "Смотрите, что происходит",
+      "card5.text": "Отслеживайте очередь и шаги сценария в журнале. Приостановите воронку, измените настройки и верните её в работу, когда всё готово.",
+      "scen.kicker": "НЕ ПРОСТО ОТПРАВКА ПИСЕМ",
+      "scen.title": "Стройте отношения, а не разовые рассылки.",
+      "scen.text": "У каждого этапа своё сообщение. Стройте последовательности, которые помогают клиентам узнать вас, сделать выбор и вернуться.",
+      "scen1.kicker": "01 / ЗНАКОМСТВО",
+      "scen1.title": "Начните разговор сразу",
+      "scen1.text": "После регистрации представьте компанию, объясните, с чего начать, и отправьте полезные материалы.",
+      "scen1.flow": "Регистрация → приветствие → следующий шаг",
+      "scen2.kicker": "02 / ПОСЛЕ ПОКУПКИ",
+      "scen2.title": "Не теряйте связь",
+      "scen2.text": "Поблагодарите за заказ, дайте рекомендации и попросите поделиться впечатлениями после покупки.",
+      "scen2.flow": "Заказ выполнен → пауза → запрос отзыва",
+      "scen3.kicker": "03 / ПОВТОРНЫЕ ПРОДАЖИ",
+      "scen3.title": "Дайте повод вернуться",
+      "scen3.text": "Через заданный срок напомните о себе: предложите коллекцию, новый товар или заранее созданный промокод.",
+      "scen3.flow": "Покупка → задержка → новое предложение",
+      "scen4.kicker": "04 / РАБОТА С ЗАЯВКАМИ",
+      "scen4.title": "Продолжайте разговор",
+      "scen4.text": "Используйте данные Contact Form 7, чтобы отправлять материалы по запросу и строить follow-up-серию писем.",
+      "scen4.flow": "Форма → условие → подходящее письмо",
+      "integ.kicker": "БЛИЖЕ К ВАШЕМУ БИЗНЕСУ",
+      "integ.title": "Не ещё одна панель. Часть вашего сайта.",
+      "integ.text": "Студия работает там, где уже есть ваши пользователи, заказы и формы. Стройте маркетинговую логику в WordPress и используйте выбранный для сайта почтовый транспорт.",
+      "integ.link": "Посмотрите, как это работает →",
+      "integ.wp": "Регистрации, пользователи и роли.",
+      "integ.woo": "Заказы, статусы и данные о покупках.",
+      "integ.cf7": "События формы и значения полей.",
+      "integ.webhooks": "Входящие события и исходящие запросы.",
+      "integ.note": "Отправка через wp_mail() и настроенный на сайте транспорт, например SMTP.",
+      "cta.kicker": "МАРКЕТИНГ, КОТОРЫЙ НЕ НАДО ДЕРЖАТЬ В ГОЛОВЕ",
+      "cta.title": "Продумайте путь один раз. Пусть он работает.",
+      "cta.text": "Начните с простого: событие, задержка и полезное письмо. Развивайте сценарий вместе с бизнесом.",
+      "cta.download": "Скачать VM Studio →",
+      "cta.contact": "Связаться с автором ↗",
+      "footer.tagline": "Email-маркетинг на вашем WordPress.",
+    },
+  };
+
+  const els = document.querySelectorAll("[data-i18n]");
+  els.forEach((el) => { el.dataset.en = el.textContent; });
+
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    els.forEach((el) => {
+      const key = el.dataset.i18n;
+      el.textContent = lang === "en"
+        ? el.dataset.en
+        : (DICT[lang] && DICT[lang][key]) || el.dataset.en;
+    });
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    });
+    localStorage.setItem("vms-lang", lang);
+    const frame = document.querySelector(".vms-frame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ type: "vms-lang", lang }, "*");
+    }
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  applyLang(localStorage.getItem("vms-lang") || "en");
+
+  addEventListener("message", (e) => {
+    if (e.data && e.data.type === "vms-height") {
+      document.querySelectorAll(".vms-frame").forEach((f) => {
+        f.style.height = Math.max(480, Math.min(2000, e.data.height)) + "px";
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

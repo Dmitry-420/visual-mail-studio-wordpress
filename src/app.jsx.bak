@@ -1,0 +1,946 @@
+import { api, simulate, reset, formatDelay, catalog } from "./demo-api.mjs";
+import { MSF } from "./demo-env.mjs";
+import Letter from "./composer.jsx";
+import React, { useState as S, useEffect as E, useContext, useRef, createContext } from "react";
+import { createRoot } from "react-dom/client";
+import { ReactFlow, Controls, Background, MiniMap, Handle, Position, applyNodeChanges, applyEdgeChanges, addEdge } from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+import "./style.css";
+const titles = {
+    trigger: "Старт",
+    email: "Письмо",
+    delay: "Задержка",
+    condition: "Условие",
+    webhook: "Вебхук"
+  },
+  events = {
+    cf7: "Отправлена форма",
+    order: "Оформлен заказ",
+    status: "Изменился статус заказа",
+    register: "Регистрация на сайте",
+    campaign: "Ручная рассылка",
+    incoming: "Входящий вебхук"
+  },
+  fields = {
+    user_id: "ID пользователя",
+    total: "Сумма заказа",
+    status: "Статус заказа",
+    form_id: "Форма",
+    role: "Роль пользователя",
+    email: "Email",
+    name: "Имя",
+    order_id: "Номер заказа"
+  },
+  sources = {
+    cf7: "forms",
+    register: "roles",
+    order: "statuses",
+    status: "statuses"
+  },
+  any = {
+    forms: "Любая форма",
+    roles: "Любая роль",
+    statuses: "Любой статус"
+  },
+  caption = {
+    forms: "Форма Contact Form 7",
+    roles: "Роль пользователя",
+    statuses: "Статус заказа"
+  },
+  gone = {
+    forms: "Выбранная форма недоступна",
+    roles: "Выбранная роль недоступна",
+    statuses: "Выбранный статус недоступен"
+  },
+  C = createContext(null);
+const uid = () => "n" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+const defs = {
+  trigger: {
+    event: "register",
+    filter: ""
+  },
+  email: {
+    subject: "Добро пожаловать!",
+    body: "<p>Здравствуйте, {{name}}!</p>"
+  },
+  delay: {
+    mode: "minutes",
+    minutes: "60",
+    at: ""
+  },
+  condition: {
+    field: "total",
+    op: "gt",
+    value: "5000"
+  },
+  webhook: {
+    url: ""
+  }
+};
+function node(type, x, y) {
+  return {
+    id: uid(),
+    type,
+    position: {
+      x,
+      y
+    },
+    data: {
+      ...defs[type]
+    }
+  };
+}
+function fresh() {
+  let a = node("trigger", 40, 100),
+    b = node("email", 350, 100);
+  return {
+    nodes: [a, b],
+    edges: [{
+      id: uid(),
+      source: a.id,
+      target: b.id,
+      sourceHandle: "next"
+    }]
+  };
+}
+function label(c, s, v, old) {
+  if (!v) return any[s];
+  if (!c) return "Загрузка справочника…";
+  return c[s]?.find(o => o.value === String(v))?.label || [gone[s], old].filter(Boolean).join(": ");
+}
+function offline(c, e) {
+  return !!c && (e === "cf7" && !c.cf7 || ["order", "status"].includes(e) && !c.woo);
+}
+function Block({
+  type,
+  data: d,
+  selected
+}) {
+  let c = useContext(C),
+    s = sources[d.event],
+    txt = type === "trigger" ? events[d.event] : type === "email" ? d.subject : type === "delay" ? d.mode === "until" ? d.at : formatDelay(d.minutes) : type === "condition" ? fields[d.field] || "Условие" : d.url;
+  return <div className={"card " + type + (selected ? " chosen" : "")}>
+      {type !== "trigger" && <Handle type="target" position={Position.Left} />}
+      <small>{titles[type]}</small>
+      <strong>{txt}</strong>
+      {type === "trigger" && s && <span>
+          {d.event === "order" && <small>
+              Только при оформлении. Чтобы реагировать на последующие изменения,
+              выберите «Изменился статус заказа».
+            </small>}
+          {offline(c, d.event) ? "Интеграция отключена" : label(c, s, d.filter, d.filterLabel)}
+        </span>}
+      {(type === "condition" ? ["yes", "no"] : ["next"]).map((h, i) => <React.Fragment key={h}>
+          {type === "condition" && <em style={{
+        top: i ? "65%" : "10%"
+      }}>{i ? "Нет" : "Да"}</em>}
+          <Handle type="source" id={h} position={Position.Right} style={{
+        top: type === "condition" ? i ? "80%" : "25%" : "50%"
+      }} />
+        </React.Fragment>)}
+    </div>;
+}
+const types = Object.fromEntries(Object.keys(titles).map(k => [k, Block]));
+function Picker({
+  source: s,
+  value: v,
+  change,
+  allowAll = true,
+  old = ""
+}) {
+  const c = useContext(C),
+    [q, Q] = S("");
+  if (!c) return <p>List недоступен. Нажмите «Обновить списки».</p>;
+  let opts = c[s] || [],
+    current = opts.find(o => o.value === String(v)),
+    filtered = opts.filter(o => o.label.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()));
+  if (current && !filtered.includes(current)) filtered = [current, ...filtered];
+  return <fieldset>
+      <legend>{caption[s]}</legend>
+      {(opts.length > 1 || q) && <input aria-label={"Поиск: " + caption[s]} placeholder="Найти по названию…" value={q} onChange={e => Q(e.target.value)} />}
+      <select aria-label={caption[s]} value={String(v ?? "")} onChange={e => {
+      let v = e.target.value;
+      change(v, opts.find(o => o.value === v)?.label || "");
+      Q("");
+    }}>
+        <option value="" disabled={!allowAll}>
+          {allowAll ? any[s] : "Выберите из списка"}
+        </option>
+        {v && !current && <option disabled value={v}>
+            {gone[s]}
+            {old ? " — " + old : ""}
+          </option>}
+        {filtered.map(o => <option key={o.value} value={o.value}>
+            {o.label}
+            {opts.some(p => p !== o && p.label === o.label) ? " (#" + o.value + ")" : ""}
+          </option>)}
+      </select>
+      {v && !current && <p className="warn">
+          {gone[s]}. Выберите замену. Автоматической замены на «любая» не будет.
+        </p>}
+      {!opts.length ? <small>
+          {s === "forms" ? "Нет опубликованных форм. Создайте форму в Contact Form 7 и обновите список." : "Нет доступных вариантов."}
+        </small> : q && !opts.some(o => o.label.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase())) && <small>Совпадений нет.</small>}
+    </fieldset>;
+}
+function Monitor({
+  id,
+  active
+}) {
+  const [x, X] = S(null),
+    [err, Err] = S(""),
+    [busy, B] = S(false),
+    [seq, F] = S(0);
+  E(() => {
+    let alive = true,
+      t;
+    async function load() {
+      try {
+        let r = await api("diagnostics", null, id);
+        if (alive) {
+          X(r);
+          Err("");
+        }
+      } catch (e) {
+        if (alive) Err(e.message);
+      } finally {
+        if (alive) t = setTimeout(load, 6000);
+      }
+    }
+    load();
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
+  }, [id, seq]);
+  let fmt = t => Number(t) ? new Date(Number(t) * 1000).toLocaleString() : "ещё не было";
+  return <section>
+      <h2>Журнал и диагностика</h2>
+      <p>
+        События сайта и шаги этой воронки, новые сверху. Обновление каждые 6
+        секунд.
+      </p>
+      {err && <p className="warn">{err}</p>}
+      {x && <>
+          <p>
+            <b>Последний запуск cron (демо):</b> {fmt(x.cron)} ·{" "}
+            <b>Следующая отметка демо:</b> {fmt(x.next)} ·{" "}
+            <b>Ручной запуск:</b> {fmt(x.manual)}
+          </p>
+          <p>
+            <b>Готовы к обработке:</b> {x.ready} · <b>Ближайшее задание:</b>{" "}
+            {x.first ? fmt(x.first) : "нет"}
+          </p>
+          {(x.disabled || !x.next || Number(x.next) < x.server - 90 || x.scheduleError) && <p className="warn">
+              {x.disabled ? "Автозапуск WP-Cron при посещениях отключён. Нужен cron хостинга. " : ""}
+              {!x.next ? "Событие msf_tick не запланировано. " : Number(x.next) < x.server - 90 ? "Планировщик опаздывает. Проверьте cron на хостинге. " : ""}
+              {x.scheduleError}
+            </p>}
+          <button disabled={busy || !active} onClick={async () => {
+        if (!confirm("Обработать созревшие задания этой воронки? Это может отправить настоящие письма.")) return;
+        B(true);
+        try {
+          await api("run_due", {
+            id
+          });
+          F(v => v + 1);
+        } catch (e) {
+          Err(e.message);
+        } finally {
+          B(false);
+        }
+      }}>
+            Обработать готовые сейчас
+          </button>
+          <p>
+            Button не обходит задержку. Время показано в часовом поясе браузера;
+            срок в записи задержки — в поясе сайта.
+          </p>
+          {!x.rows.length ? <p>
+              Пока нет событий.
+            </p> : <table className="widefat striped">
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Заказ / запуск</th>
+                  <th>Что произошло</th>
+                </tr>
+              </thead>
+              <tbody>
+                {x.rows.map(r => <tr key={r.id}>
+                    <td>{fmt(r.ts)}</td>
+                    <td>
+                      {Number(r.order_id) ? "Заказ #" + r.order_id : "—"} ·{" "}
+                      {Number(r.job_id) ? "запуск #" + r.job_id : Number(r.flow_id) ? "воронка" : "сайт"}
+                    </td>
+                    <td>{r.detail}</td>
+                  </tr>)}
+              </tbody>
+            </table>}
+        </>}
+    </section>;
+}
+function splitEmails(v) {
+  return [...new Set(v.trim().toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+}
+function Audience({
+  text,
+  update,
+  locked,
+  enable,
+  busy,
+  id
+}) {
+  const [interval, Set] = S("2"),
+    [loading, Busy] = S(false),
+    [message, Msg] = S(""),
+    [list, L] = S([]),
+    [tick, Tick] = S(0),
+    [upload, Up] = S(0);
+  let addresses = splitEmails(text),
+    invalid = addresses.filter(x => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  async function refresh() {
+    L(await api("campaign_list", null, id));
+  }
+  E(() => {
+    if (!id) return;
+    let live = true;
+    const load = () => api("campaign_list", null, id).then(v => {
+      if (live) L(v);
+    }).catch(e => {
+      if (live) Msg(e.message);
+    });
+    load();
+    let t = setInterval(load, 5000);
+    return () => {
+      live = false;
+      clearInterval(t);
+    };
+  }, [id, tick]);
+  async function control(cid, action) {
+    Busy(true);
+    try {
+      await api("campaign_action", {
+        id,
+        campaign_id: cid,
+        action
+      });
+      await refresh();
+    } catch (e) {
+      Msg(e.message);
+    } finally {
+      Busy(false);
+    }
+  }
+  async function create() {
+    if (!confirm("Создать и запустить рассылку на " + addresses.length + " адресов?")) return;
+    Busy(true);
+    Msg("");
+    let key = uid(),
+      cid;
+    try {
+      let r = await api("campaign_create", {
+        id,
+        batch: key,
+        interval: Number(interval) * 60
+      });
+      cid = r.campaign_id;
+      for (let i = 0; i < addresses.length; i += 200) {
+        await api("campaign_add", {
+          id,
+          campaign_id: cid,
+          emails: addresses.slice(i, i + 200)
+        });
+        Up(Math.min(i + 200, addresses.length));
+      }
+      await api("campaign_action", {
+        id,
+        campaign_id: cid,
+        action: "start"
+      });
+      Msg("Рассылка запущена. Первое письмо будет обработано планировщиком.");
+      update("");
+      Up(0);
+      Tick(t => t + 1);
+    } catch (e) {
+      Msg("Error: " + e.message + (cid ? " Draft №" + cid + " сохранён; он не запущен." : ""));
+    } finally {
+      Busy(false);
+    }
+  }
+  return <section>
+      <h2>Получатели и запуск</h2>
+      <p>
+        Вставьте адреса или загрузите текстовый файл: по одному адресу на
+        строку, через запятую или точку с запятой. Дубли удаляются. Отправляйте
+        только подписчикам с согласием.
+      </p>
+      <label>
+        Файл TXT / CSV (только адреса){" "}
+        <input type="file" accept=".txt,.csv,text/plain,text/csv" onChange={async e => {
+        let f = e.target.files[0];
+        if (f) update(await f.text());
+        e.target.value = "";
+      }} />
+      </label>
+      <label>
+        Адреса
+        <textarea rows="7" placeholder="one@example.com&#10;two@example.com" value={text} onChange={e => update(e.target.value)} />
+      </label>
+      <p>
+        Уникальных адресов: <b>{addresses.length}</b>.{" "}
+        {invalid.length ? "Некорректных: " + invalid.length + " — " + invalid.slice(0, 5).join(", ") : ""}
+      </p>
+      <label>
+        Интервал между письмами, минут{" "}
+        <input type="number" min="1" max="1440" value={interval} onChange={e => Set(e.target.value)} />
+      </label>
+      <p>
+        Каждый вызов wp_mail занимает один интервал, включая повтор после
+        ошибки. При ошибке рассылка автоматически ставится на паузу.
+      </p>
+      {locked && <p>
+          Сначала сохраните и включите воронку.{" "}
+          <button disabled={busy || loading} onClick={enable}>
+            Save и включить
+          </button>
+        </p>}
+      <button className="primary" disabled={busy || loading || locked || !addresses.length || addresses.length > 20000 || invalid.length || interval < 1 || interval > 1440 || !Number.isInteger(Number(interval))} onClick={create}>
+        Создать и запустить · {addresses.length}
+      </button>
+      {loading && <p>
+          Загружено адресов: {upload} из {addresses.length}…
+        </p>}
+      {message && <p role="status">{message}</p>}
+      <h2>Рассылки этой воронки</h2>
+      {list.length === 0 && <p>Пока нет рассылок.</p>}
+      {list.map(c => {
+      let counts = c.counts || {},
+        n = k => Number(counts[k]?.n || 0),
+        total = Object.values(counts).reduce((a, x) => a + Number(x.n), 0);
+      return <article key={c.id}>
+            <b>Рассылка №{c.id}</b> ·{" "}
+            {(c.state === "running" && total > 0 && n("waiting") + n("working") === 0 ? "Завершена" : {
+          running: "Работает",
+          paused: "На паузе",
+          draft: "Draft"
+        }[c.state]) || c.state}{" "}
+            · интервал {c.interval_sec / 60} мин
+            <br />
+            Всего: {total} · завершено: {n("done")} · ожидают: {n("waiting")} ·
+            в работе: {n("working")} · ошибки: {n("failed") + n("uncertain")} ·
+            отписаны: {n("stopped")}
+            <br />
+            Следующая отправка не раньше:{" "}
+            {Number(c.next_at) ? new Date(Number(c.next_at) * 1000).toLocaleString() : "после запуска cron"}
+            <br />
+            {c.state === "running" && <button disabled={loading} onClick={() => control(c.id, "pause")}>
+                Пауза
+              </button>}
+            {c.state === "paused" && <button disabled={loading || locked} onClick={() => control(c.id, "resume")}>
+                Продолжить
+              </button>}
+          </article>;
+    })}
+    </section>;
+}
+function IncomingSetup({
+  id
+}) {
+  const [value, V] = S(null),
+    [error, E] = S(""),
+    [busy, B] = S(false);
+  return <div>
+      <p>
+        В рабочей версии внешний сервис отправляет POST на адрес воронки с email, name и
+        уникальным event_id. Передавайте ключ в заголовке X-MSF-Token.
+      </p>
+      {!id ? <p>Сначала сохраните воронку.</p> : <>
+          <code>{MSF.url + "webhook/" + id}</code>
+          <p>
+            <button disabled={busy} onClick={async () => {
+          if (!confirm("Создать новый ключ? Старый ключ сразу перестанет работать.")) return;
+          B(true);
+          try {
+            V(await api("webhook_key", {
+              id
+            }));
+            E("");
+          } catch (e) {
+            E(e.message);
+          } finally {
+            B(false);
+          }
+        }}>
+              Создать / заменить ключ
+            </button>
+          </p>
+          {value && <>
+              <label>
+                Пример ключа (нерабочий)
+                <input readOnly value={value.token} onFocus={e => e.target.select()} />
+              </label>
+              <small>
+                После закрытия редактора ключ не показывается. При замене
+                обновите его во внешнем сервисе.
+              </small>
+            </>}
+          {error && <p className="warn">{error}</p>}
+          <pre>
+            {'{"email":"client@example.com","name":"Иван","event_id":"form-123"}'}
+          </pre>
+          <p>
+            Одинаковые event_id и email не запускаются повторно. Для новой
+            заявки используйте новый event_id.
+          </p>
+        </>}
+    </div>;
+}
+function CF7Fields({
+  formId,
+  onChoose
+}) {
+  const [fields, F] = S([]),
+    [error, SetError] = S(""),
+    [loading, L] = S(false);
+  E(() => {
+    let alive = true;
+    F([]);
+    SetError("");
+    if (!formId) return;
+    L(true);
+    api("cf7_fields", {
+      formId
+    }).then(v => {
+      if (alive) F(v);
+    }).catch(e => {
+      if (alive) SetError(e.message);
+    }).finally(() => {
+      if (alive) L(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [formId]);
+  return <section>
+      <b>Margins выбранной формы</b>
+      {loading && <p>Загружаю поля…</p>}
+      {error && <p className="warn">{error}</p>}
+      {!loading && !error && !fields.length && <p>Теги CF7 не найдены. Проверь, что в форме есть именованные поля.</p>}
+      {!!fields.length && <>
+          <p>
+            Значения доступны в письмах и исходящих вебхуках. Плагин использует
+            поля этой формы только в контексте конкретной отправки; user meta не
+            создаётся.
+          </p>
+          <div className="cf7-map">
+            {fields.map(f => <div key={f.key}>
+                <code>{"{{" + f.token + "}}"}</code>
+                <span>{f.label}</span>
+                {onChoose ? <button type="button" onClick={() => onChoose(f.token)} title="Использовать в условии">
+                    Выбрать
+                  </button> : <small>{f.type}</small>}
+              </div>)}
+          </div>
+        </>}
+    </section>;
+}
+function App() {
+  const [initial] = S(reset);
+  const [c, Cs] = S(catalog),
+    [list, L] = S([]),
+    [id, I] = S(initial.id),
+    [title, T] = S(initial.title),
+    [active, A] = S(initial.active),
+    [g, G] = S(initial.graph),
+    [sel, Q] = S(initial.graph.nodes[0].id),
+    [msg, M] = S(""),
+    [busy, B] = S(false),
+    [dirty, D] = S(false),
+    [tab, V] = S("edit"),
+    [jobs, J] = S([]),
+    [emails, U] = S(""),
+    [batch, H] = S(uid),
+    [layoutKey, bumpLayout] = S(0),
+    [simKey, bumpSim] = S(0);
+  let undoRef = useRef([]),
+    redoRef = useRef([]);
+  let n = g.nodes.find(x => x.id === sel),
+    d = n?.data || {},
+    s = sources[d.event];
+  async function catalogs() {
+    try {
+      let data = await api("catalog");
+      Cs(data);
+      return data;
+    } catch (e) {
+      Cs(null);
+      throw e;
+    }
+  }
+  async function act(fn) {
+    if (busy) return;
+    B(true);
+    M("");
+    try {
+      await fn();
+    } catch (e) {
+      M(e.message);
+    } finally {
+      B(false);
+    }
+  }
+  async function refresh() {
+    L(await api("flows"));
+  }
+  E(() => {
+    act(() => Promise.all([refresh(), catalogs()]));
+  }, []);
+  function edit(fn) {
+    undoRef.current.push(g);
+    if (undoRef.current.length > 100) undoRef.current.shift();
+    redoRef.current = [];
+    D(true);
+    G(fn);
+  }
+  function undo() {
+    let v = undoRef.current.pop();
+    if (!v) return;
+    redoRef.current.push(g);
+    G(v);
+    D(true);
+  }
+  function redo() {
+    let v = redoRef.current.pop();
+    if (!v) return;
+    undoRef.current.push(g);
+    G(v);
+    D(true);
+  }
+  function patch(data) {
+    edit(g => ({
+      ...g,
+      nodes: g.nodes.map(x => x.id === sel ? {
+        ...x,
+        data: {
+          ...x.data,
+          ...data
+        }
+      } : x)
+    }));
+  }
+  function open(p) {
+    undoRef.current = [];
+    redoRef.current = [];
+    bumpLayout(x => x + 1);
+    I(p.id);
+    G(p.graph);
+    Q(p.graph.nodes.find(n => n.type === "trigger")?.id || "");
+    T(p.title);
+    A(p.active);
+    V("edit");
+    D(false);
+    U("");
+    H(uid());
+  }
+  async function enter(p) {
+    open(p);
+    await catalogs();
+  }
+  async function save(live) {
+    let r = await api("save", {
+      id,
+      title,
+      active: live,
+      graph: g
+    });
+    I(r.id);
+    A(live);
+    D(false);
+    await refresh();
+    M(live ? "Сохранено и включено." : "Сохранено на паузе.");
+  }
+  function input(k, label, type = "text") {
+    return <label>
+        {label}
+        <input type={type} value={d[k] ?? ""} onChange={e => patch({
+        [k]: e.target.value
+      })} />
+      </label>;
+  }
+  function select(k, label, opts, onchange) {
+    return <label>
+        {label}
+        <select value={d[k]} onChange={e => onchange ? onchange(e.target.value) : patch({
+        [k]: e.target.value
+      })}>
+          {Object.entries(opts).map(([v, l]) => <option key={v} value={v} disabled={k === "event" && offline(c, v)}>
+              {l}
+              {k === "event" && offline(c, v) ? " — плагин не активен" : ""}
+            </option>)}
+        </select>
+      </label>;
+  }
+  return <C.Provider value={c}>
+      <main className="msf">
+        <header><h1>Visual Mail Studio</h1></header>
+        {msg && <p role="status" className="noticebox">
+            {msg}
+          </p>}
+        {id === null ? <>
+            <button disabled={busy} onClick={() => act(() => enter({
+          id: 0,
+          title: "Новая воронка",
+          active: false,
+          graph: fresh()
+        }))}>
+              ＋ Создать воронку
+            </button>
+            {list.map(p => <article key={p.id}>
+                <b>{p.title}</b> · {p.active ? "Работает" : "На паузе"}{" "}
+                <button onClick={() => act(async () => enter(await api("flows", null, p.id)))}>
+                  Открыть
+                </button>
+              </article>)}
+          </> : <>
+            <nav>
+              <button onClick={() => {
+            if (!dirty || confirm("Выйти без сохранения?")) {
+              I(null);
+              D(false);
+              M("");
+            }
+          }}>
+                ← List
+              </button>
+              <input aria-label="Название" value={title} onChange={e => {
+            T(e.target.value);
+            D(true);
+          }} />
+              <b>
+                {active ? "Активна" : "На паузе"}
+                {dirty ? " •" : ""}
+              </b>
+              <button disabled={busy} onClick={() => act(() => save(false))}>
+                Save на паузе
+              </button>
+              <button className="primary" disabled={busy || !c} onClick={() => act(() => save(true))}>
+                Save и включить
+              </button>
+            </nav>
+            <nav>
+              <button onClick={undo} disabled={!undoRef.current.length}>
+                ↶ Отменить
+              </button>
+              <button onClick={redo} disabled={!redoRef.current.length}>
+                ↷ Повторить
+              </button>
+              <button onClick={() => V("edit")}>Редактор</button>
+              {!!id && <>
+                  <button onClick={() => V("trace")}>
+                    Журнал и диагностика
+                  </button>
+                  <button onClick={() => act(async () => {
+              J(await api("jobs", null, id));
+              V("jobs");
+            })}>
+                    Очередь / обновить
+                  </button>
+                  {g.nodes.some(n => n.type === "trigger" && n.data.event === "campaign") && <button onClick={() => V("send")}>
+                      Получатели и запуск
+                    </button>}
+                </>}
+            </nav>
+            {tab === "edit" ? <>
+                <nav>
+                  {Object.entries(titles).map(([k, t]) => <button key={k} onClick={() => {
+              let a = node(k, 80 + g.nodes.length % 4 * 65, 180 + g.nodes.length % 5 * 45);
+              edit(g => ({
+                ...g,
+                nodes: [...g.nodes, a]
+              }));
+              Q(a.id);
+            }}>
+                      ＋ {t}
+                    </button>)}
+                </nav>
+                <div className="layout">
+                  <div className="canvas" tabIndex={0} onKeyDown={e => {
+              if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                e.shiftKey ? redo() : undo();
+              } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+                e.preventDefault();
+                redo();
+              } else if ((e.key === "Backspace" || e.key === "Delete") && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }}>
+                    <ReactFlow key={layoutKey} fitView fitViewOptions={{
+                padding: 0.12
+              }} minZoom={0.18} zoomOnScroll={false} nodes={g.nodes} edges={g.edges} nodeTypes={types} onNodeClick={(_, n) => Q(n.id)} onPaneClick={() => Q("")} onNodesChange={xs => {
+                if (xs.some(x => x.type === "remove")) return;
+                const update = g => ({
+                  ...g,
+                  nodes: applyNodeChanges(xs, g.nodes)
+                });
+                if (xs.some(x => x.type === "position")) edit(update);else G(update);
+              }} onEdgesChange={xs => {
+                if (xs.some(x => x.type === "remove")) return;
+                edit(g => ({
+                  ...g,
+                  edges: applyEdgeChanges(xs, g.edges)
+                }));
+              }} onConnect={v => edit(g => ({
+                ...g,
+                edges: addEdge(v, g.edges.filter(e => e.source !== v.source || e.sourceHandle !== v.sourceHandle))
+              }))}>
+                      <Background />
+                      <Controls />
+                      <MiniMap pannable zoomable />
+                    </ReactFlow>
+                  </div>
+                  <aside>
+                    {n ? <>
+                        <h2>{titles[n.type]}</h2>
+                        {n.type === "trigger" && <>
+                            {select("event", "Когда запустить сценарий?", Object.fromEntries(Object.entries(events).filter(([k]) => k === d.event || !offline(c, k))), v => patch({
+                    event: v,
+                    filter: "",
+                    filterLabel: ""
+                  }))}
+                            <label>
+                              Лимит запусков на пользователя
+                              <input type="number" min="0" max="100000" step="1" value={d.user_limit ?? ""} onChange={e => patch({
+                      user_limit: e.target.value
+                    })} placeholder="Без ограничений" />
+                            </label>
+                            <small>
+                              Пусто или 0 — без ограничений. Считаются все
+                              поставленные в очередь запуски этой воронки,
+                              включая прежние и незавершённые.
+                            </small>
+                            {d.event === "order" && <small>
+                                Только при оформлении. Чтобы реагировать на
+                                последующие изменения, выберите «Изменился
+                                статус заказа».
+                              </small>}
+                            {offline(c, d.event) ? <p className="warn">
+                                Активируйте{" "}
+                                {d.event === "cf7" ? "Contact Form 7" : "WooCommerce"}{" "}
+                                и обновите списки.
+                              </p> : s && <Picker key={n.id + d.event} source={s} value={d.filter} old={d.filterLabel} change={(filter, filterLabel) => patch({
+                    filter,
+                    filterLabel
+                  })} />}
+                            {s && <button disabled={busy} onClick={() => act(async () => {
+                    let data = await catalogs();
+                    M("Обновлено: " + {
+                      forms: "форм",
+                      roles: "ролей",
+                      statuses: "статусов"
+                    }[s] + " — " + data[s].length);
+                  })}>
+                                {busy ? "Loading…" : {
+                      forms: "Обновить формы",
+                      roles: "Обновить роли",
+                      statuses: "Обновить статусы"
+                    }[s]}
+                              </button>}
+                            {d.event === "campaign" && <>
+                                <p>
+                                  Сценарий запустится только для адресов,
+                                  которые вы выберете и подтвердите.
+                                </p>
+                                <button className="primary" onClick={() => V("send")}>
+                                  Выбрать получателей →
+                                </button>
+                              </>}
+                            {d.event === "cf7" && d.filter && <CF7Fields key={d.filter} formId={d.filter} />}
+                            {d.event === "incoming" && <IncomingSetup key={id} id={id} />}
+                          </>}
+                        {n.type === "delay" && <>
+                            {select("mode", "Ждать", {
+                    minutes: "Интервал",
+                    until: "До даты"
+                  })}
+                            {d.mode === "until" ? input("at", "Дата и время · " + MSF.timezone, "datetime-local") : input("minutes", "Минут", "number")}
+                          </>}
+                        {n.type === "condition" && <>
+                            {select("field", "Проверить", fields, v => patch({
+                    field: v,
+                    op: "eq",
+                    value: ""
+                  }))}
+                            {<>
+                                {g.nodes.some(x => x.type === "trigger" && x.data.event === "cf7" && x.data.filter) && <CF7Fields formId={g.nodes.find(x => x.type === "trigger" && x.data.event === "cf7").data.filter} onChoose={field => patch({
+                      field,
+                      op: "eq",
+                      value: ""
+                    })} />}
+                                {select("op", "Сравнение", {
+                      eq: "Равно",
+                      gt: "Численно больше",
+                      lt: "Численно меньше",
+                      contains: "Содержит"
+                    })}
+                                {d.op === "eq" && ["form_id", "status", "role"].includes(d.field) ? <Picker key={d.field} allowAll={false} source={{
+                      form_id: "forms",
+                      role: "roles",
+                      status: "statuses"
+                    }[d.field]} value={d.value} change={value => patch({
+                      value
+                    })} /> : input("value", "Значение")}
+                              </>}
+                          </>}
+                        {n.type === "webhook" && input("url", "URL получения данных", "url")}
+                        {n.type === "email" && <Letter key={n.id} d={d} patch={patch} api={api} formId={g.nodes.find(x => x.type === "trigger" && x.data.event === "cf7")?.data.filter} />}
+                        <hr />
+                        <button onClick={() => {
+                  edit(g => ({
+                    nodes: g.nodes.filter(x => x.id !== sel),
+                    edges: g.edges.filter(e => e.source !== sel && e.target !== sel)
+                  }));
+                  Q("");
+                }}>
+                          Delete блок
+                        </button>
+                      </> : <p>Выберите блок на холсте.</p>}
+                  </aside>
+                </div>
+              </> : tab === "trace" ? <Monitor key={simKey} id={id} active={active} /> : tab === "jobs" ? <section>
+                <h2>Последние 100 запусков</h2>
+                {!jobs.length ? "Очередь пуста" : jobs.map(j => <article key={j.id}>
+                        #{j.id} · {JSON.parse(j.payload).email} · {j.state} ·{" "}
+                        {j.note} · {new Date(j.due * 1000).toLocaleString()}
+                      </article>)}
+              </section> : <Audience id={id} text={emails} update={U} locked={!id || dirty || !active} enable={() => act(() => save(true))} ready={!!c} busy={busy} send={addresses => act(async () => {
+          if (!confirm("Поставить в очередь сценария адресов: " + addresses.length + "?")) return;
+          let r = await api("campaign", {
+            id,
+            emails: addresses.join("\n"),
+            batch
+          });
+          M("Добавлено в очередь: " + r.count + " из " + addresses.length + ". Результат — в журнале.");
+          U("");
+          H(uid());
+          V("trace");
+        })} />}
+            {!!id && !active && <button onClick={() => act(async () => {
+          if (confirm("Delete воронку и её очередь?")) {
+            await api("delete", {
+              id
+            });
+            I(null);
+            D(false);
+            await refresh();
+          }
+        })}>
+                Delete воронку
+              </button>}
+          </>}
+      </main>
+    </C.Provider>;
+}
+createRoot(document.querySelector("#msf-root")).render(<App />);
