@@ -2,7 +2,7 @@
 import * as esbuild from "esbuild";
 import { cp, mkdir, rm, copyFile, writeFile } from "node:fs/promises";
 
-const OUT = "docs";
+const OUT = ".";
 
 // 1. чистим docs
 await rm(OUT, { recursive: true, force: true });
