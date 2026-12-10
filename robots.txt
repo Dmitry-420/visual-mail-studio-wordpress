@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /demo.html
+Disallow: /404.html
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /templates/
+Disallow: /scripts/
+Disallow: /docs/
+
+Sitemap: https://viss.studio/sitemap.xml
